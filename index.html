@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АвтоПолив Про — Системы автоматического и капельного полива под ключ</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#1C1C2E;--gl:#2D2D3E;--grn:#2ECC71;--grnd:#1A9E52;--grnx:#0F5C30;
+  --w:#FFF;--grl:#F7F8FA;--grm:#E8EAF0;--grt:#6B7280;--tx:#1C1C2E;
+  --r:16px;--sh:0 8px 32px rgba(0,0,0,.10);--shg:0 16px 48px rgba(46,204,113,.18);
+  --tr:.3s cubic-bezier(.4,0,.2,1)
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter','Segoe UI','Roboto',sans-serif;color:var(--tx);background:var(--w);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;outline:none;font-family:inherit}
+h1,h2,h3,h4{line-height:1.2;font-weight:700}
+h1{font-size:clamp(28px,5vw,56px)}
+h2{font-size:clamp(22px,3.5vw,40px)}
+h3{font-size:clamp(18px,2.5vw,26px)}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.section{padding:80px 0}
+.section-label{display:inline-block;background:rgba(46,204,113,.12);color:var(--grnd);padding:6px 16px;border-radius:100px;font-size:13px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px}
+.section-subtitle{color:var(--grt);font-size:18px;max-width:600px;margin-bottom:48px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 32px;border-radius:12px;font-size:16px;font-weight:600;min-height:54px;transition:var(--tr)}
+.btn-primary{background:linear-gradient(135deg,var(--grn),var(--grnd));color:#fff;box-shadow:0 4px 20px rgba(46,204,113,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(46,204,113,.45)}
+.btn-secondary{background:transparent;color:var(--grnd);border:2px solid var(--grn)}
+.btn-secondary:hover{background:var(--grn);color:#fff;transform:translateY(-3px)}
+.btn-white{background:#fff;color:var(--g)}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.15)}
+.btn-wa{background:#25D366;color:#fff;box-shadow:0 4px 20px rgba(37,211,102,.35)}
+.btn-wa:hover{background:#1ebe5a;transform:translateY(-3px);box-shadow:0 8px 32px rgba(37,211,102,.45)}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.25);transform:translateY(-3px)}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.fade-in-d1{transition-delay:.1s}
+.fade-in-d2{transition-delay:.2s}
+.fade-in-d3{transition-delay:.3s}
+.fade-in-d4{transition-delay:.4s}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+@keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.5)}50%{box-shadow:0 4px 32px rgba(37,211,102,.8),0 0 0 8px rgba(37,211,102,.1)}}
+@keyframes fadeSlide{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* HEADER */
+.header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:var(--tr)}
+.header.scrolled{background:rgba(28,28,46,.95);backdrop-filter:blur(20px);padding:12px 0;box-shadow:0 2px 20px rgba(0,0,0,.2)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:20px}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--grn),var(--grnd));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.header-phone{color:#fff;font-weight:600;font-size:15px}
+.header-cta{padding:10px 22px;font-size:14px;min-height:42px}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(28,28,46,.90) 0%,rgba(15,92,48,.78) 100%),url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat}
+.hero-content{position:relative;z-index:2;max-width:760px;padding:120px 0 80px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(46,204,113,.2);border:1px solid rgba(46,204,113,.4);color:var(--grn);padding:8px 18px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:24px}
+.hero h1{margin-bottom:20px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.hero h1 span{color:var(--grn)}
+.hero-sub{font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.85);margin-bottom:36px;max-width:620px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:40px;margin-top:56px;flex-wrap:wrap}
+.hero-stat-num{font-size:36px;font-weight:800;color:var(--grn);line-height:1}
+.hero-stat-label{font-size:13px;color:rgba(255,255,255,.6);margin-top:4px}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.45);font-size:12px;animation:bounce 2s infinite}
+
+/* BENEFITS */
+#benefits{background:var(--grl)}
+.benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.benefit-card{background:#fff;border-radius:var(--r);padding:36px 28px;box-shadow:var(--sh);transition:var(--tr);position:relative;overflow:hidden}
+.benefit-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--grn),var(--grnd));transform:scaleX(0);transition:var(--tr);transform-origin:left}
+.benefit-card:hover{transform:translateY(-6px);box-shadow:var(--shg)}
+.benefit-card:hover::before{transform:scaleX(1)}
+.benefit-icon{width:60px;height:60px;background:linear-gradient(135deg,rgba(46,204,113,.15),rgba(46,204,113,.05));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:20px}
+.benefit-title{font-size:18px;font-weight:700;margin-bottom:10px}
+.benefit-text{color:var(--grt);font-size:15px;line-height:1.7}
+
+/* QUIZ */
+#quiz{background:linear-gradient(135deg,var(--g) 0%,var(--gl) 100%);color:#fff}
+.quiz-wrapper{max-width:720px;margin:0 auto}
+.quiz-header{text-align:center;margin-bottom:40px}
+.quiz-header h2{color:#fff}
+.quiz-progress-wrapper{margin-bottom:32px}
+.quiz-progress-labels{display:flex;justify-content:space-between;margin-bottom:8px}
+.quiz-step-label{font-size:13px;color:rgba(255,255,255,.5)}
+.quiz-step-current{font-size:13px;color:var(--grn);font-weight:600}
+.quiz-progress-bar{height:6px;background:rgba(255,255,255,.1);border-radius:100px;overflow:hidden}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--grn),var(--grnd));border-radius:100px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.quiz-step{display:none}
+.quiz-step.active{display:block;animation:fadeSlide .4s ease}
+.quiz-question{font-size:clamp(18px,3vw,24px);font-weight:700;margin-bottom:24px;color:#fff}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px}
+.quiz-option{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:var(--tr);color:rgba(255,255,255,.85);font-size:15px;font-weight:500;text-align:left}
+.quiz-option:hover,.quiz-option.selected{background:rgba(46,204,113,.15);border-color:var(--grn);color:#fff}
+.quiz-option.selected{box-shadow:0 0 0 1px var(--grn)}
+.quiz-option-icon{font-size:22px;flex-shrink:0}
+.quiz-nav{display:flex;gap:12px;align-items:center}
+.quiz-btn-prev{background:rgba(255,255,255,.08);color:rgba(255,255,255,.65);border-radius:12px;padding:14px 24px;font-size:15px;font-weight:600;transition:var(--tr);flex-shrink:0}
+.quiz-btn-prev:hover{background:rgba(255,255,255,.14);color:#fff}
+.quiz-btn-next{flex:1}
+.quiz-form-title{font-size:20px;font-weight:700;color:#fff;margin-bottom:8px}
+.quiz-form-sub{color:rgba(255,255,255,.55);font-size:14px;margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:rgba(255,255,255,.6);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.form-group input{width:100%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 18px;font-size:16px;color:#fff;font-family:inherit;transition:var(--tr)}
+.form-group input::placeholder{color:rgba(255,255,255,.3)}
+.form-group input:focus{outline:none;border-color:var(--grn);background:rgba(46,204,113,.08)}
+.quiz-submit{width:100%;margin-top:8px;font-size:17px}
+.quiz-discount-badge{display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.25);border-radius:10px;padding:10px 16px;margin-top:16px;font-size:13px;color:rgba(255,255,255,.7);flex-wrap:wrap;text-align:center}
+.quiz-discount-badge strong{color:var(--grn)}
+
+/* DRIP TYPES */
+#drip-types{background:#fff}
+.drip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.drip-card{border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:var(--tr)}
+.drip-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.drip-card-img{width:100%;height:200px;object-fit:cover;transition:transform .5s ease}
+.drip-card:hover .drip-card-img{transform:scale(1.05)}
+.drip-card-body{padding:24px}
+.drip-card-tag{display:inline-block;background:rgba(46,204,113,.1);color:var(--grnd);padding:4px 12px;border-radius:100px;font-size:12px;font-weight:600;margin-bottom:10px}
+.drip-card h3{font-size:18px;margin-bottom:8px}
+.drip-card p{color:var(--grt);font-size:14px;line-height:1.7}
+.drip-card-features{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.drip-card-features li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--grt)}
+.drip-card-features li::before{content:'✓';color:var(--grn);font-weight:700;flex-shrink:0}
+
+/* COMPARISON */
+#comparison{background:var(--grl)}
+.comparison-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.comparison-col{border-radius:var(--r);overflow:hidden}
+.comparison-col-header{padding:24px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.comparison-col--bad .comparison-col-header{background:#F0F0F3;color:#888}
+.comparison-col--good .comparison-col-header{background:linear-gradient(135deg,var(--grn),var(--grnd));color:#fff}
+.comparison-list{background:#fff;list-style:none}
+.comparison-list li{padding:16px 24px;border-bottom:1px solid var(--grm);display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.5}
+.comparison-list li:last-child{border-bottom:none}
+.comparison-col--bad .comparison-list li::before{content:'✗';color:#e74c3c;font-weight:700;flex-shrink:0;margin-top:2px}
+.comparison-col--good .comparison-list li::before{content:'✓';color:var(--grnd);font-weight:700;flex-shrink:0;margin-top:2px}
+
+/* PRICING */
+#pricing{background:#fff}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.pricing-card{border-radius:var(--r);border:2px solid var(--grm);overflow:hidden;transition:var(--tr);position:relative}
+.pricing-card:hover{transform:translateY(-6px);box-shadow:var(--shg);border-color:var(--grn)}
+.pricing-card--featured{border-color:var(--grn);box-shadow:var(--shg);transform:scale(1.03)}
+.pricing-card--featured:hover{transform:scale(1.03) translateY(-6px)}
+.pricing-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--grn),var(--grnd));color:#fff;padding:6px 20px;border-radius:0 0 12px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+.pricing-header{padding:32px 28px 24px;border-bottom:1px solid var(--grm)}
+.pricing-name{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--grt);margin-bottom:8px}
+.pricing-title{font-size:22px;font-weight:800;margin-bottom:12px}
+.pricing-price{font-size:30px;font-weight:800;color:var(--grnd)}
+.pricing-price span{font-size:15px;font-weight:500;color:var(--grt)}
+.pricing-body{padding:24px 28px}
+.pricing-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.pricing-features li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.4}
+.pricing-features li::before{content:'✓';color:var(--grn);font-weight:700;flex-shrink:0;margin-top:1px}
+.pricing-features li.off{color:#bbb}
+.pricing-features li.off::before{content:'—';color:#ccc}
+
+/* WINTER */
+#winter{background:linear-gradient(135deg,var(--g) 0%,#1a3a2a 100%);color:#fff}
+.winter-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.winter-content h2{color:#fff;margin-bottom:16px}
+.winter-content>p{color:rgba(255,255,255,.65);margin-bottom:32px}
+.winter-features{list-style:none;display:flex;flex-direction:column;gap:20px}
+.winter-feature{display:flex;gap:16px}
+.winter-feature-icon{width:48px;height:48px;background:rgba(46,204,113,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.winter-feature-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:4px}
+.winter-feature-text{font-size:14px;color:rgba(255,255,255,.55)}
+.winter-img{border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.winter-img img{width:100%;height:400px;object-fit:cover}
+.winter-infographic{position:relative}
+.winter-badge{position:absolute;bottom:-20px;right:-20px;background:linear-gradient(135deg,var(--grn),var(--grnd));color:#fff;padding:20px 24px;border-radius:16px;box-shadow:0 8px 32px rgba(46,204,113,.3)}
+.winter-badge-num{font-size:32px;font-weight:800;line-height:1}
+.winter-badge-text{font-size:13px;opacity:.85}
+
+/* TIMELINE */
+#timeline-section{background:var(--grl)}
+.timeline{position:relative;display:flex;flex-direction:column;max-width:700px;margin:0 auto}
+.timeline::before{content:'';position:absolute;left:30px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--grn),var(--grnd))}
+.timeline-item{display:flex;gap:28px;padding-bottom:40px;position:relative}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-dot{width:60px;height:60px;background:#fff;border:3px solid var(--grn);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;position:relative;z-index:1;box-shadow:0 4px 20px rgba(46,204,113,.2)}
+.timeline-content{padding-top:12px;flex:1}
+.timeline-step{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--grnd);margin-bottom:4px}
+.timeline-title{font-size:18px;font-weight:700;margin-bottom:6px}
+.timeline-text{color:var(--grt);font-size:14px;line-height:1.7}
+
+/* GALLERY */
+#gallery{background:#fff}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.case-card{border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:var(--tr)}
+.case-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.case-img-wrap{position:relative;height:200px;overflow:hidden}
+.case-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.case-card:hover .case-img-wrap img{transform:scale(1.08)}
+.case-label{position:absolute;top:12px;left:12px;background:rgba(28,28,46,.75);color:#fff;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:600;backdrop-filter:blur(8px)}
+.case-body{padding:20px}
+.case-title{font-size:16px;font-weight:700;margin-bottom:8px}
+.case-params{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.case-param{background:var(--grl);padding:4px 10px;border-radius:8px;font-size:12px;color:var(--grt);font-weight:500}
+.case-price{font-size:18px;font-weight:800;color:var(--grnd)}
+
+/* FAQ */
+#faq{background:var(--grl)}
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.faq-question{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;cursor:pointer;font-size:16px;font-weight:600;color:var(--tx);transition:var(--tr);user-select:none}
+.faq-question:hover{color:var(--grnd)}
+.faq-icon{width:28px;height:28px;background:var(--grl);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;transition:var(--tr);color:var(--grnd);font-weight:300;line-height:1}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--grn);color:#fff}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s ease;padding:0 24px;color:var(--grt);font-size:15px;line-height:1.75}
+.faq-item.open .faq-answer{max-height:500px;padding:0 24px 22px}
+
+/* CTA BANNER */
+.cta-banner{background:linear-gradient(135deg,var(--grnx),var(--grnd) 50%,var(--grn));color:#fff;padding:80px 0;text-align:center}
+.cta-banner h2{margin-bottom:16px}
+.cta-banner p{color:rgba(255,255,255,.8);font-size:18px;margin-bottom:36px;max-width:540px;margin-left:auto;margin-right:auto}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+#footer{background:var(--g);color:#fff;padding:64px 0 32px}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:32px}
+.footer-desc{color:rgba(255,255,255,.5);font-size:14px;line-height:1.75;margin:16px 0 24px}
+.footer-col-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.4);margin-bottom:20px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-links a{color:rgba(255,255,255,.6);font-size:14px;transition:var(--tr)}
+.footer-links a:hover{color:var(--grn)}
+.footer-contact-item{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.6);font-size:14px;margin-bottom:12px}
+.footer-contact-item strong{color:#fff}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-copy{color:rgba(255,255,255,.3);font-size:13px}
+.map-placeholder{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;height:130px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.3);font-size:14px;margin-top:20px;gap:8px}
+
+/* FLOATING WA */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.5);transition:var(--tr);animation:pulse 2.5s infinite}
+.wa-float:hover{transform:scale(1.12)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .pricing-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .pricing-card--featured{transform:none;order:-1}
+  .pricing-card--featured:hover{transform:translateY(-6px)}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .footer-top>:first-child{grid-column:1/-1}
+}
+@media(max-width:768px){
+  .section{padding:56px 0}
+  .benefits-grid,.drip-grid,.gallery-grid{grid-template-columns:1fr}
+  .comparison-wrapper{grid-template-columns:1fr}
+  .winter-grid{grid-template-columns:1fr}
+  .quiz-options{grid-template-columns:1fr!important}
+  .hero-stats{gap:24px}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .header-phone{display:none}
+  .timeline::before{display:none}
+  .timeline-item{flex-direction:column;gap:10px}
+  .footer-top{grid-template-columns:1fr;gap:32px}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .winter-badge{position:static;margin-top:20px;display:inline-block}
+  .cta-actions{flex-direction:column;align-items:center}
+}
+@media(max-width:480px){
+  h1{font-size:26px}h2{font-size:22px}
+  .btn{padding:14px 22px;font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/79991112233?text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D0%BF%D0%BE%D0%BB%D0%B8%D0%B2%D0%B0." class="wa-float" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- HEADER -->
+<header class="header" id="mainHeader">
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo"><div class="logo-icon">💧</div>АвтоПолив Про</a>
+      <a href="tel:+79991112233" class="header-phone">📞 +7 (999) 111-22-33</a>
+      <a href="#quiz" class="btn btn-primary header-cta">Рассчитать стоимость</a>
+    </div>
+  </div>
+</header>
+
+<!-- BLOCK 1: HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge fade-in">⭐ Более 350 реализованных проектов в МО</div>
+      <h1 class="fade-in fade-in-d1">Автоматический и капельный полив <span>под ключ</span> с гарантией сохранения ландшафта</h1>
+      <p class="hero-sub fade-in fade-in-d2">Проектируем и монтируем системы за 3 дня с сохранением каждого сантиметра готового газона. Выезд инженера и 3D-эскиз — 0 ₽</p>
+      <div class="hero-actions fade-in fade-in-d3">
+        <a href="#quiz" class="btn btn-primary">🧮 Рассчитать стоимость участка за 1 минуту</a>
+        <a href="https://wa.me/79991112233?text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%BE%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F." class="btn btn-white" target="_blank">💬 Написать в WhatsApp</a>
+      </div>
+      <div class="hero-stats fade-in fade-in-d4">
+        <div class="hero-stat"><div class="hero-stat-num">350+</div><div class="hero-stat-label">проектов в МО</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">дня монтаж</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">3 года</div><div class="hero-stat-label">гарантия</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">0 ₽</div><div class="hero-stat-label">выезд инженера</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">прокрутите вниз<span>↓</span></div>
+</section>
+
+<!-- BLOCK 2: BENEFITS -->
+<section id="benefits" class="section">
+  <div class="container">
+    <div class="section-label">Почему выбирают нас</div>
+    <h2 style="margin-bottom:12px">Три причины, которые решают всё</h2>
+    <p class="section-subtitle">Мы работаем иначе — и это видно с первого дня</p>
+    <div class="benefits-grid">
+      <div class="benefit-card fade-in">
+        <div class="benefit-icon">🌿</div>
+        <div class="benefit-title">Газон как новый уже через 5 дней</div>
+        <div class="benefit-text">Ручной пропил дёрна без тяжёлой техники. После монтажа газон возвращается на место — через 5–7 дней вы не найдёте следов работы. Никаких колеи от трактора и месяцев восстановления.</div>
+      </div>
+      <div class="benefit-card fade-in fade-in-d1">
+        <div class="benefit-icon">🏆</div>
+        <div class="benefit-title">Только Hunter и Rain Bird</div>
+        <div class="benefit-text">Никакого безымянного китайского пластика. Мы работаем исключительно с Hunter и Rain Bird — мировыми лидерами рынка. Оборудование рассчитано на 15+ лет службы в любом климате.</div>
+      </div>
+      <div class="benefit-card fade-in fade-in-d2">
+        <div class="benefit-icon">❄️</div>
+        <div class="benefit-title">Бесплатная первая зимняя консервация</div>
+        <div class="benefit-text">Осенью первого года приезжаем и консервируем систему бесплатно. Продуваем магистрали компрессором, закрываем контроллер. Включено в стоимость и прописано в договоре — никаких сюрпризов.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 3: QUIZ -->
+<section id="quiz" class="section">
+  <div class="container">
+    <div class="quiz-header fade-in">
+      <div class="section-label">Бесплатный расчёт</div>
+      <h2 style="color:#fff">Узнайте стоимость вашего проекта за 1 минуту</h2>
+      <p style="color:rgba(255,255,255,.6);margin-top:8px">Ответьте на 4 вопроса — получите точную смету в WhatsApp + скидку 10%</p>
+    </div>
+    <div class="quiz-wrapper fade-in fade-in-d1">
+
+      <div class="quiz-progress-wrapper">
+        <div class="quiz-progress-labels">
+          <span class="quiz-step-label" id="stepLabel">Шаг 1 из 4</span>
+          <span class="quiz-step-current" id="stepPct">25%</span>
+        </div>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qBar" style="width:25%"></div></div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="quiz-step active" data-step="1">
+        <div class="quiz-question">🌱 Что будем поливать?</div>
+        <div class="quiz-options">
+          <label class="quiz-option" data-value="Газон"><span class="quiz-option-icon">🌿</span><span>Газон</span></label>
+          <label class="quiz-option" data-value="Сад и кустарники"><span class="quiz-option-icon">🌳</span><span>Сад / Кустарники</span></label>
+          <label class="quiz-option" data-value="Теплицы и грядки"><span class="quiz-option-icon">🥦</span><span>Теплицы / Грядки</span></label>
+          <label class="quiz-option" data-value="Живая изгородь"><span class="quiz-option-icon">🌲</span><span>Живая изгородь</span></label>
+        </div>
+        <div class="quiz-nav"><button class="btn btn-primary quiz-btn-next" onclick="qNext(1)">Далее →</button></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="quiz-step" data-step="2">
+        <div class="quiz-question">📐 Площадь участка?</div>
+        <div class="quiz-options">
+          <label class="quiz-option" data-value="До 5 соток"><span class="quiz-option-icon">🏡</span><span>До 5 соток</span></label>
+          <label class="quiz-option" data-value="5–10 соток"><span class="quiz-option-icon">🏘️</span><span>5–10 соток</span></label>
+          <label class="quiz-option" data-value="10–20 соток"><span class="quiz-option-icon">🏞️</span><span>10–20 соток</span></label>
+          <label class="quiz-option" data-value="Более 20 соток"><span class="quiz-option-icon">🗺️</span><span>Более 20 соток</span></label>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-prev" onclick="qPrev(2)">← Назад</button>
+          <button class="btn btn-primary quiz-btn-next" onclick="qNext(2)">Далее →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="quiz-step" data-step="3">
+        <div class="quiz-question">💧 Источник воды?</div>
+        <div class="quiz-options" style="grid-template-columns:1fr 1fr 1fr">
+          <label class="quiz-option" data-value="Скважина"><span class="quiz-option-icon">🔩</span><span>Скважина</span></label>
+          <label class="quiz-option" data-value="Центральный водопровод"><span class="quiz-option-icon">🚰</span><span>Центральный водопровод</span></label>
+          <label class="quiz-option" data-value="Ёмкость / Бочка"><span class="quiz-option-icon">🛢️</span><span>Ёмкость / Бочка</span></label>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-prev" onclick="qPrev(3)">← Назад</button>
+          <button class="btn btn-primary quiz-btn-next" onclick="qNext(3)">Далее →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="quiz-step" data-step="4">
+        <div class="quiz-question">🤖 Уровень автоматизации?</div>
+        <div class="quiz-options" style="grid-template-columns:1fr">
+          <label class="quiz-option" data-value="Умный Wi-Fi автопилот"><span class="quiz-option-icon">📱</span><span><strong>Умный Wi-Fi автопилот</strong> — управляю со смартфона, датчики дождя и влажности почвы</span></label>
+          <label class="quiz-option" data-value="Полуавтомат с контроллером"><span class="quiz-option-icon">⏱️</span><span><strong>Полуавтомат</strong> — контроллер с расписанием, нажал кнопку и забыл</span></label>
+          <label class="quiz-option" data-value="Бюджетный ручной запуск"><span class="quiz-option-icon">🔧</span><span><strong>Бюджетный вариант</strong> — ручной запуск, только трубы и эмиттеры</span></label>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-btn-prev" onclick="qPrev(4)">← Назад</button>
+          <button class="btn btn-primary quiz-btn-next" onclick="qNext(4)">Далее →</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: FORM -->
+      <div class="quiz-step" data-step="5">
+        <div class="quiz-form-title">🎉 Отлично! Осталось только представиться</div>
+        <div class="quiz-form-sub">Инженер позвонит и озвучит точную цену в течение 15 минут</div>
+        <div class="form-group"><label>Ваше имя</label><input type="text" id="qName" placeholder="Александр" /></div>
+        <div class="form-group"><label>Телефон / WhatsApp</label><input type="tel" id="qPhone" placeholder="+7 (___) ___-__-__" /></div>
+        <button class="btn btn-wa quiz-submit" onclick="qSubmit()">📲 Получить смету в WhatsApp + Скидку 10%</button>
+        <div class="quiz-discount-badge">🔒 Ваши данные защищены · <strong>Скидка 10% действует 48 часов</strong> после заявки</div>
+        <div class="quiz-nav" style="margin-top:16px"><button class="quiz-btn-prev" onclick="qPrev(5)">← Изменить ответы</button></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 4: DRIP TYPES -->
+<section id="drip-types" class="section">
+  <div class="container">
+    <div class="section-label">Экспертный разбор</div>
+    <h2 style="margin-bottom:12px">Виды капельного полива: что подойдёт вашему участку?</h2>
+    <p class="section-subtitle">Правильный выбор системы экономит до 70% воды и гарантирует результат</p>
+    <div class="drip-grid">
+
+      <div class="drip-card fade-in">
+        <img class="drip-card-img" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80" alt="Капельные ленты для теплиц" loading="lazy">
+        <div class="drip-card-body">
+          <span class="drip-card-tag">Теплицы · Грядки</span>
+          <h3>Эмиттерные капельные ленты</h3>
+          <p>Укладываются вдоль рядов на глубину 5–15 см. Равномерно увлажняют корневую зону, исключая испарение. Идеал для ровных грядок и теплиц.</p>
+          <ul class="drip-card-features">
+            <li>Интервал эмиттеров: 10, 20, 30 см</li>
+            <li>Норма подачи: 0.6–2.0 л/ч на точку</li>
+            <li>Экономия воды до 60% vs. дождевание</li>
+            <li>Срок службы: 3–5 сезонов</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="drip-card fade-in fade-in-d1">
+        <img class="drip-card-img" src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?w=600&q=80" alt="Капельные трубки для кустарников" loading="lazy">
+        <div class="drip-card-body">
+          <span class="drip-card-tag">Кустарники · Туи · Изгороди</span>
+          <h3>Многолетние капельные трубки</h3>
+          <p>Жёсткие ПНД-трубки с точечными эмиттерами для кустарников, хвойников и живых изгородей. Устойчивы к УФ и механическим нагрузкам.</p>
+          <ul class="drip-card-features">
+            <li>Материал: ПНД, стойкий к УФ и морозу −40°C</li>
+            <li>Подача: 2–8 л/ч на точку</li>
+            <li>Срок службы: 15–20 лет</li>
+            <li>Работает со скважиной от 1.5 атм.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="drip-card fade-in fade-in-d2">
+        <img class="drip-card-img" src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=600&q=80" alt="Компенсированные капельницы" loading="lazy">
+        <div class="drip-card-body">
+          <span class="drip-card-tag">Сложный рельеф · Прикорневой</span>
+          <h3>Компенсированные стрелы-капельницы</h3>
+          <p>Колышки-капельницы с антидренажным клапаном для прикорневого полива на склонах. Одинаковый расход воды вне зависимости от перепада высот.</p>
+          <ul class="drip-card-features">
+            <li>Компенсация давления: 0.5–4 атм.</li>
+            <li>Точность подачи ±5% по всей линии</li>
+            <li>Подходит для деревьев, роз, рододендронов</li>
+            <li>Встроенный фильтр 200 mesh</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="drip-card fade-in fade-in-d3">
+        <img class="drip-card-img" src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=600&q=80" alt="Микродождевание и туман" loading="lazy">
+        <div class="drip-card-body">
+          <span class="drip-card-tag">Клумбы · Микроклимат</span>
+          <h3>Микродождевание и туман</h3>
+          <p>Форсунки создают мельчайшие капли и охлаждают воздух на 3–7°C. Идеально для клумб, экзотических растений и комфорта на террасе.</p>
+          <ul class="drip-card-features">
+            <li>Радиус распыления: 0.5–3 м</li>
+            <li>Расход: 15–60 л/ч на форсунку</li>
+            <li>Снижение температуры воздуха на 5–8°C</li>
+            <li>Совместимо с таймером и датчиком влажности</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 5: COMPARISON -->
+<section id="comparison" class="section">
+  <div class="container">
+    <div class="section-label">Честное сравнение</div>
+    <h2 style="margin-bottom:12px">Мы vs. Шабашники: почему разница видна через год</h2>
+    <p class="section-subtitle">Дешёвый монтаж обходится втрое дороже на этапе ремонта</p>
+    <div class="comparison-wrapper fade-in">
+      <div class="comparison-col comparison-col--bad">
+        <div class="comparison-col-header">😬 Как делают другие</div>
+        <ul class="comparison-list">
+          <li>Трактор или мотокультиватор — газон восстанавливается 2–3 месяца</li>
+          <li>Безымянные китайские трубки и фитинги без UV-защиты и сертификации</li>
+          <li>Один фильтр на весь участок без учёта давления по зонам</li>
+          <li>Нет гидравлического расчёта — перекос давления, сухие пятна</li>
+          <li>Нет защиты от замерзания, нет дренажных клапанов</li>
+          <li>Устная «гарантия» без договора — исчезают после оплаты</li>
+          <li>Ошибки монтажа скрыты под газоном — вскрытие за ваш счёт</li>
+        </ul>
+      </div>
+      <div class="comparison-col comparison-col--good">
+        <div class="comparison-col-header">✅ Как работаем мы</div>
+        <ul class="comparison-list">
+          <li>Ручной пропил дёрна — газон восстанавливается за 5–7 дней без следа</li>
+          <li>Только Hunter и Rain Bird — 15-летняя гарантия производителя</li>
+          <li>Фильтры 120 mesh в базе + сетчатые фильтры перед каждой зоной</li>
+          <li>Профессиональный гидравлический расчёт и 3D-проект до монтажа</li>
+          <li>ПНД-трубы + автодренажные клапаны + узел продувки воздухом</li>
+          <li>Договор с печатью, гарантия 3 года на всю систему — письменно</li>
+          <li>Сервисная служба — приедем в течение 2 часов при любой проблеме</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 6: PRICING -->
+<section id="pricing" class="section">
+  <div class="container">
+    <div class="section-label">Тарифы</div>
+    <h2 style="margin-bottom:12px">Выберите уровень автоматизации</h2>
+    <p class="section-subtitle">Все тарифы включают 3D-проект, монтаж и первую зимнюю консервацию</p>
+    <div class="pricing-grid">
+
+      <div class="pricing-card fade-in">
+        <div class="pricing-header">
+          <div class="pricing-name">Тариф</div>
+          <div class="pricing-title">Бюджет</div>
+          <div class="pricing-price">от 45 000 <span>₽ / участок</span></div>
+        </div>
+        <div class="pricing-body">
+          <ul class="pricing-features">
+            <li>Капельный полив грядок / кустарников</li>
+            <li>Ручной запуск (шаровые краны)</li>
+            <li>Магистральная труба ПНД 32 мм</li>
+            <li>Капельные ленты / трубки Hunter</li>
+            <li>Фильтр 120 mesh в базе</li>
+            <li>Гидравлический расчёт</li>
+            <li class="off">Контроллер автоматики</li>
+            <li class="off">Датчики дождя / влажности</li>
+            <li class="off">Wi-Fi управление</li>
+          </ul>
+          <a href="https://wa.me/79991112233?text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%D0%91%D1%8E%D0%B4%D0%B6%D0%B5%D1%82.%20%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BA%D0%B0." class="btn btn-secondary" style="width:100%" target="_blank">Рассчитать →</a>
+        </div>
+      </div>
+
+      <div class="pricing-card pricing-card--featured fade-in fade-in-d1">
+        <div class="pricing-badge">🏆 Самый популярный</div>
+        <div class="pricing-header">
+          <div class="pricing-name">Тариф</div>
+          <div class="pricing-title">Стандарт</div>
+          <div class="pricing-price">от 120 000 <span>₽ / участок</span></div>
+        </div>
+        <div class="pricing-body">
+          <ul class="pricing-features">
+            <li>Автополив газона спринклерами Hunter</li>
+            <li>Капельные линии для кустарников</li>
+            <li>Контроллер Hunter X2 (6 зон)</li>
+            <li>Электромагнитные клапаны по зонам</li>
+            <li>Датчик дождя Rain Bird</li>
+            <li>Гидравлический расчёт + 3D-проект</li>
+            <li>Зимняя консервация (первая — 0 ₽)</li>
+            <li class="off">Wi-Fi управление со смартфона</li>
+            <li class="off">Датчик влажности почвы</li>
+          </ul>
+          <a href="https://wa.me/79991112233?text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82.%20%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C." class="btn btn-primary" style="width:100%" target="_blank">Рассчитать →</a>
+        </div>
+      </div>
+
+      <div class="pricing-card fade-in fade-in-d2">
+        <div class="pricing-header">
+          <div class="pricing-name">Тариф</div>
+          <div class="pricing-title">Smart Премиум</div>
+          <div class="pricing-price">от 220 000 <span>₽ / участок</span></div>
+        </div>
+        <div class="pricing-body">
+          <ul class="pricing-features">
+            <li>Полная автоматика: газон + капля + туман</li>
+            <li>Контроллер Hunter HC с Wi-Fi модулем</li>
+            <li>Датчик дождя + 2 датчика влажности почвы</li>
+            <li>Управление со смартфона (iOS / Android)</li>
+            <li>Интеграция с погодными сервисами</li>
+            <li>Система защиты от протечки</li>
+            <li>3D-визуализация до начала работ</li>
+            <li>Приоритетный сервис 24/7</li>
+            <li>3 года гарантии + 2 консервации бесплатно</li>
+          </ul>
+          <a href="https://wa.me/79991112233?text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20Smart%20%D0%9F%D1%80%D0%B5%D0%BC%D0%B8%D1%83%D0%BC.%20%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C." class="btn btn-secondary" style="width:100%" target="_blank">Рассчитать →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 7: WINTER PROTECTION -->
+<section id="winter" class="section">
+  <div class="container">
+    <div class="winter-grid">
+      <div class="winter-content fade-in">
+        <div class="section-label">Технология</div>
+        <h2>Почему система не лопнет зимой</h2>
+        <p>Большинство дешёвых систем не переживают первую зиму — трескаются фитинги, разрываются трубы. Мы проектируем с учётом российского климата от −40°C.</p>
+        <ul class="winter-features">
+          <li class="winter-feature">
+            <div class="winter-feature-icon">🧱</div>
+            <div>
+              <div class="winter-feature-title">ПНД-трубы вместо обычного пластика</div>
+              <div class="winter-feature-text">Полиэтилен низкого давления выдерживает давление льда изнутри без разрыва. Диапазон: −40°C до +60°C.</div>
+            </div>
+          </li>
+          <li class="winter-feature">
+            <div class="winter-feature-icon">🔽</div>
+            <div>
+              <div class="winter-feature-title">Автоматические дренажные клапаны слива</div>
+              <div class="winter-feature-text">В нижних точках системы установлены клапаны слива. После отключения насоса вода уходит самотёком — нечему замерзать.</div>
+            </div>
+          </li>
+          <li class="winter-feature">
+            <div class="winter-feature-icon">💨</div>
+            <div>
+              <div class="winter-feature-title">Узел продувки воздухом</div>
+              <div class="winter-feature-text">Устанавливаем штуцер Schrader. Осенью подключаем компрессор и продуваем все зоны — вода вылетает за 15 минут.</div>
+            </div>
+          </li>
+          <li class="winter-feature">
+            <div class="winter-feature-icon">📋</div>
+            <div>
+              <div class="winter-feature-title">Регламент консервации в договоре</div>
+              <div class="winter-feature-text">Первый сезон консервируем за наш счёт. Прописываем это в договоре — никаких устных обещаний.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="winter-infographic fade-in fade-in-d1">
+        <div class="winter-img">
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&q=80" alt="Надёжная система полива зимой" loading="lazy">
+        </div>
+        <div class="winter-badge">
+          <div class="winter-badge-num">−40°C</div>
+          <div class="winter-badge-text">рабочий диапазон системы</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 8: TIMELINE -->
+<section id="timeline-section" class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-label">Этапы работы</div>
+      <h2 style="margin-bottom:12px">От звонка до первого полива — 3 дня</h2>
+      <p class="section-subtitle" style="margin:0 auto">Прозрачный процесс без сюрпризов — вы знаете что происходит на каждом шаге</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot">📞</div>
+        <div class="timeline-content">
+          <div class="timeline-step">Этап 1 · День 1</div>
+          <div class="timeline-title">Выезд инженера и гидро-аудит</div>
+          <div class="timeline-text">Замеряем давление воды в точке подключения, фиксируем рельеф, тип грунта и растительность. Оцениваем дебит скважины или магистрали. Бесплатно, занимает 1–2 часа.</div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in fade-in-d1">
+        <div class="timeline-dot">📐</div>
+        <div class="timeline-content">
+          <div class="timeline-step">Этап 2 · День 1</div>
+          <div class="timeline-title">3D-проект и точная смета</div>
+          <div class="timeline-text">На основе замеров создаём 3D-модель в специализированном ПО. Рассчитываем гидравлику, зоны орошения и расход воды. Смету получаете в тот же день.</div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in fade-in-d2">
+        <div class="timeline-dot">🔨</div>
+        <div class="timeline-content">
+          <div class="timeline-step">Этап 3 · День 2–3</div>
+          <div class="timeline-title">Аккуратный монтаж</div>
+          <div class="timeline-text">Ручной пропил дёрна, укладка труб ПНД, монтаж клапанов и спринклеров. Бригада 3–4 человека работает без шума и разрушений. Весь мусор увозим сами.</div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in fade-in-d3">
+        <div class="timeline-dot">⚙️</div>
+        <div class="timeline-content">
+          <div class="timeline-step">Этап 4 · День 3</div>
+          <div class="timeline-title">Пусконаладка и настройка секторов</div>
+          <div class="timeline-text">Программируем контроллер, выставляем сектора и углы спринклеров, настраиваем расписание полива. Проверяем давление в каждой зоне — никаких слепых пятен.</div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in fade-in-d4">
+        <div class="timeline-dot">🎉</div>
+        <div class="timeline-content">
+          <div class="timeline-step">Этап 5 · День 3</div>
+          <div class="timeline-title">Сдача объекта</div>
+          <div class="timeline-text">Демонстрируем работу системы, показываем управление контроллером и приложением. Подписываем акт выполненных работ. Выдаём паспорт системы и гарантийный талон на 3 года.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 9: GALLERY -->
+<section id="gallery" class="section">
+  <div class="container">
+    <div class="section-label">Кейсы</div>
+    <h2 style="margin-bottom:12px">Выполненные проекты</h2>
+    <p class="section-subtitle">Реальные объекты с параметрами и стоимостью</p>
+    <div class="gallery-grid">
+
+      <div class="case-card fade-in">
+        <div class="case-img-wrap">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Автополив газона" loading="lazy">
+          <span class="case-label">Рублёвка, МО</span>
+        </div>
+        <div class="case-body">
+          <div class="case-title">Автополив газона + капельные линии туй</div>
+          <div class="case-params">
+            <span class="case-param">18 соток</span>
+            <span class="case-param">Скважина 50 м</span>
+            <span class="case-param">Hunter Wi-Fi</span>
+            <span class="case-param">6 зон</span>
+          </div>
+          <div class="case-price">247 000 ₽</div>
+        </div>
+      </div>
+
+      <div class="case-card fade-in fade-in-d1">
+        <div class="case-img-wrap">
+          <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600&q=80" alt="Капельный полив теплицы" loading="lazy">
+          <span class="case-label">Дмитровский р-н, МО</span>
+        </div>
+        <div class="case-body">
+          <div class="case-title">Капельный полив двух теплиц + огород</div>
+          <div class="case-params">
+            <span class="case-param">8 соток</span>
+            <span class="case-param">Центр. водопровод</span>
+            <span class="case-param">Контроллер</span>
+            <span class="case-param">4 зоны</span>
+          </div>
+          <div class="case-price">89 000 ₽</div>
+        </div>
+      </div>
+
+      <div class="case-card fade-in fade-in-d2">
+        <div class="case-img-wrap">
+          <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80" alt="Smart-полив коттеджного участка" loading="lazy">
+          <span class="case-label">Новая Рига, МО</span>
+        </div>
+        <div class="case-body">
+          <div class="case-title">Smart-полив: газон + сад + туман на террасе</div>
+          <div class="case-params">
+            <span class="case-param">32 сотки</span>
+            <span class="case-param">Скважина 80 м</span>
+            <span class="case-param">Wi-Fi + датчики</span>
+            <span class="case-param">12 зон</span>
+          </div>
+          <div class="case-price">398 000 ₽</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 10: FAQ -->
+<section id="faq" class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-label">FAQ</div>
+      <h2 style="margin-bottom:12px">Частые вопросы</h2>
+      <p class="section-subtitle" style="margin:0 auto">Ответы на то, что спрашивают 90% клиентов перед заказом</p>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item fade-in">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Что будет, если пойдёт дождь во время запланированного полива?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Если установлен датчик дождя (входит в тариф «Стандарт» и выше), система автоматически отменит полив и не запустится повторно, пока грунт не просохнет. Это экономит до 30% воды за сезон. В тарифе «Бюджет» без датчика система отработает по расписанию — но вы можете приостановить её одной кнопкой на контроллере.</div>
+      </div>
+
+      <div class="faq-item fade-in fade-in-d1">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          У меня слабый напор от центрального водопровода — 2 атмосферы. Система заработает?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Да. 2 атмосферы — достаточное давление. Спринклеры Hunter работают от 1.5 до 4 бар, капельные ленты — от 0.8 бар. При слабом давлении делаем гидравлический расчёт и разбиваем систему на зоны с меньшим числом одновременно работающих головок. Если давление нестабильно — устанавливаем регулятор давления на входе.</div>
+      </div>
+
+      <div class="faq-item fade-in fade-in-d2">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Какая гарантия на систему? Что входит в гарантийное обслуживание?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Письменная гарантия 3 года на всю систему: трубы, фитинги, головки спринклеров, электромагнитные клапаны и контроллер. По гарантии приезжаем в течение 48 часов и устраняем проблему за наш счёт — без споров о причинах. Гарантия не распространяется только на механические повреждения, нанесённые третьими лицами.</div>
+      </div>
+
+      <div class="faq-item fade-in fade-in-d3">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Сколько времени займёт монтаж? Нужно ли мне присутствовать на участке?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Участок 10–15 соток монтируем за 2–3 рабочих дня. До 5 соток — за 1 день. Более 20 соток — 4–5 дней. Ваше постоянное присутствие не требуется: впустите бригаду утром и примите работу вечером. Работаем открыто и с удовольствием объясняем каждый этап по вашему желанию.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container fade-in">
+    <div class="section-label" style="background:rgba(255,255,255,.2);color:#fff">Получить расчёт бесплатно</div>
+    <h2>Выезд инженера и 3D-проект — 0 ₽</h2>
+    <p>Конкретная смета для вашего участка за 24 часа. Без воды — только цифры и решение.</p>
+    <div class="cta-actions">
+      <a href="#quiz" class="btn btn-white">🧮 Пройти квиз и получить смету</a>
+      <a href="https://wa.me/79991112233?text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B2%D1%8B%D0%B5%D0%B7%D0%B4%20%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82%D0%B0." class="btn btn-ghost" target="_blank">💬 Написать напрямую</a>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 11: FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="logo"><div class="logo-icon">💧</div>АвтоПолив Про</div>
+        <p class="footer-desc">Профессиональное проектирование и монтаж систем автоматического и капельного полива под ключ в Москве и Московской области. Гарантия 3 года. Более 350 реализованных проектов.</p>
+        <a href="https://wa.me/79991112233?text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%BE%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F." class="btn btn-wa" target="_blank">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="white" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Написать в WhatsApp
+        </a>
+      </div>
+      <div>
+        <div class="footer-col-title">Навигация</div>
+        <ul class="footer-links">
+          <li><a href="#benefits">Преимущества</a></li>
+          <li><a href="#quiz">Рассчитать стоимость</a></li>
+          <li><a href="#drip-types">Виды полива</a></li>
+          <li><a href="#pricing">Тарифы</a></li>
+          <li><a href="#timeline-section">Этапы работы</a></li>
+          <li><a href="#gallery">Наши проекты</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Контакты</div>
+        <div class="footer-contact-item">📞 <a href="tel:+79991112233"><strong>+7 (999) 111-22-33</strong></a></div>
+        <div class="footer-contact-item">📧 <span>info@avtopoliv.pro</span></div>
+        <div class="footer-contact-item">📍 <span>Москва и МО, выезд по всей области</span></div>
+        <div class="footer-contact-item">🕐 <span>Пн–Сб: 9:00–20:00</span></div>
+        <div class="map-placeholder">🗺️ Яндекс.Карты · Москва и Московская область</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 АвтоПолив Про. Все права защищены.</div>
+      <div class="footer-copy">Политика конфиденциальности · Договор оферты</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== QUIZ =====
+const ans = {s1:'',s2:'',s3:'',s4:''};
+
+function qProgress(step){
+  const p = Math.round(Math.min(step,4)/4*100);
+  document.getElementById('qBar').style.width = p+'%';
+  document.getElementById('stepPct').textContent = p+'%';
+  document.getElementById('stepLabel').textContent = step<=4 ? 'Шаг '+step+' из 4' : 'Финальный шаг';
+}
+
+function qShow(n){
+  document.querySelectorAll('.quiz-step').forEach(el=>el.classList.remove('active'));
+  const t = document.querySelector('.quiz-step[data-step="'+n+'"]');
+  if(t) t.classList.add('active');
+  qProgress(n);
+  const sec = document.getElementById('quiz');
+  if(sec) window.scrollTo({top:sec.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'});
+}
+
+function qNext(from){
+  const el = document.querySelector('.quiz-step[data-step="'+from+'"]');
+  const sel = el.querySelector('.quiz-option.selected');
+  if(!sel){
+    el.querySelectorAll('.quiz-option').forEach(o=>{
+      o.style.animation='none';
+      void o.offsetWidth;
+      o.style.animation='shake .35s ease';
+    });
+    return;
+  }
+  if(from===1) ans.s1=sel.dataset.value;
+  if(from===2) ans.s2=sel.dataset.value;
+  if(from===3) ans.s3=sel.dataset.value;
+  if(from===4) ans.s4=sel.dataset.value;
+  qShow(from+1);
+}
+
+function qPrev(from){ qShow(from-1); }
+
+function qSubmit(){
+  const name = document.getElementById('qName').value.trim();
+  const phone = document.getElementById('qPhone').value.trim();
+  const ni = document.getElementById('qName');
+  const pi = document.getElementById('qPhone');
+  if(!name){ ni.style.borderColor='#e74c3c'; ni.focus(); setTimeout(()=>ni.style.borderColor='',2000); return; }
+  if(!phone){ pi.style.borderColor='#e74c3c'; pi.focus(); setTimeout(()=>pi.style.borderColor='',2000); return; }
+  const msg =
+    'Добрый день! Меня зовут '+name+', телефон: '+phone+'.\n\n'+
+    'Прошёл квиз на сайте:\n'+
+    '• Что поливаем: '+ans.s1+'\n'+
+    '• Площадь: '+ans.s2+'\n'+
+    '• Источник воды: '+ans.s3+'\n'+
+    '• Автоматизация: '+ans.s4+'\n\n'+
+    'Жду смету и хочу воспользоваться скидкой 10% для новых клиентов 🙏';
+  window.open('https://wa.me/79991112233?text='+encodeURIComponent(msg),'_blank');
+}
+
+document.querySelectorAll('.quiz-option').forEach(opt=>{
+  opt.addEventListener('click',function(){
+    this.closest('.quiz-step').querySelectorAll('.quiz-option').forEach(o=>o.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+
+// ===== FAQ =====
+function toggleFaq(el){
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen) item.classList.add('open');
+}
+
+// ===== HEADER =====
+const hdr = document.getElementById('mainHeader');
+window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',window.scrollY>60),{passive:true});
+
+// ===== INTERSECTION OBSERVER =====
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const href=this.getAttribute('href');
+    if(href==='#') return;
+    const t=document.querySelector(href);
+    if(t){ e.preventDefault(); window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'}); }
+  });
+});
+
+// ===== PHONE MASK =====
+const ph=document.getElementById('qPhone');
+if(ph){
+  ph.addEventListener('input',function(){
+    let v=this.value.replace(/\D/g,'');
+    if(v.startsWith('8')) v='7'+v.slice(1);
+    if(!v.startsWith('7')) v='7'+v;
+    v=v.slice(0,11);
+    let f='+7';
+    if(v.length>1) f+=' ('+v.slice(1,4);
+    if(v.length>=4) f+=') '+v.slice(4,7);
+    if(v.length>=7) f+='-'+v.slice(7,9);
+    if(v.length>=9) f+='-'+v.slice(9,11);
+    this.value=f;
+  });
+}
+</script>
+</body>
+</html>
